@@ -3,6 +3,9 @@
 #include "shared.h"
 #include <cub/cub.cuh>
 #include <c10/cuda/CUDAStream.h>
+#if defined(__HIP_PLATFORM_AMD__)
+#include <rocprim/types/tuple.hpp>
+#endif
 
 
 namespace cumesh {
@@ -238,7 +241,6 @@ static __global__ void select_first_in_each_group_kernel(
 
 
 #if defined(__HIP_PLATFORM_AMD__)
-#include <rocprim/types/tuple.hpp>
 struct int3_decomposer
 {
     __host__ __device__ ::rocprim::tuple<int&, int&, int&> operator()(int3& key) const
